@@ -1,0 +1,37 @@
+apiVersion: v1
+
+kind: PersistentVolume
+
+metadata:
+  name: python-mysql-pv 
+  namespace: python-mysql-db
+
+spec: 
+  capacity:
+    storage: 1Gi
+  volumeMode: Filesystem
+  storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /mnt/data/mysql
+
+---
+
+apiVersion: v1
+
+kind: PersistentVolumeClaim
+
+metadata:
+  name: python-mysql-pvc
+  namespace: python-mysql-db
+
+spec:
+  volumeName: python-mysql-pv
+  accessModes: 
+  - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 500Mi
+
